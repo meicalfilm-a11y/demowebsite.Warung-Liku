@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warung Liku — Ayam Betutu & Nasi Campur Bali Asli Denpasar</title>
+  <meta name="description" content="Warung Liku: OG Ayam Betutu dan Nasi Campur Bali di Denpasar. Rasa konsisten lebih dari 10 tahun. Lokasi Gandapura & Nakula. Pesan via WhatsApp atau GoFood.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #E85D04;
+      --primary-light: #F48C06;
+      --primary-dark: #DC2F02;
+      --cream: #FFF8F0;
+      --cream-dark: #FFE4CC;
+      --white: #FFFFFF;
+      --text: #2D2A26;
+      --text-muted: #6B6560;
+      --accent-green: #2D6A4F;
+      --accent-gold: #E9C46A;
+      --shadow: 0 4px 24px rgba(232, 93, 4, 0.12);
+      --shadow-lg: 0 12px 48px rgba(232, 93, 4, 0.15);
+      --radius: 16px;
+      --radius-lg: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 248, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 93, 4, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+    header.scrolled { box-shadow: var(--shadow); }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .logo span { color: var(--primary); }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    nav a {
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      box-shadow: 0 4px 16px rgba(232, 93, 4, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(232, 93, 4, 0.4);
+    }
+    .btn-wa::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .header-inner .btn { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 24px 80px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(160deg, var(--cream) 0%, var(--cream-dark) 50%, rgba(232, 93, 4, 0.06) 100%);
+      position: relative;
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero .container { grid-template-columns: 1fr; text-align: center; }
+      .hero-cta { justify-content: center; }
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232, 93, 4, 0.12);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .hero h1 .highlight {
+      color: var(--primary);
+      font-style: italic;
+    }
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero-image {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-image img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.15) 100%);
+      pointer-events: none;
+    }
+
+    /* Section common */
+    section {
+      padding: 80px 24px;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 48px;
+    }
+    .section-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* About */
+    .about {
+      background: var(--white);
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.04);
+    }
+    .about .container {
+      display: grid;
+      grid-template-columns: 0.95fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .about .container { grid-template-columns: 1fr; }
+    }
+    .about-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .about-image img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+    }
+    .about-content h2 { margin-bottom: 20px; }
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      font-weight: 500;
+      color: var(--text);
+    }
+    .about-feature span:first-child {
+      font-size: 1.5rem;
+    }
+
+    /* Menu */
+    .menu {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 40px;
+    }
+    @media (max-width: 768px) {
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .menu-card-image {
+      height: 220px;
+      overflow: hidden;
+    }
+    .menu-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .menu-card-body {
+      padding: 24px;
+    }
+    .menu-card h3 {
+      font-size: 1.25rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .menu-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .menu-card .price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    /* Locations */
+    .locations {
+      background: var(--white);
+    }
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+    @media (max-width: 768px) {
+      .locations-grid { grid-template-columns: 1fr; }
+    }
+    .location-card {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 2px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .location-card:hover {
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow);
+    }
+    .location-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .location-card .address {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding-left: 30px;
+    }
+    .location-card .btn {
+      margin-top: 8px;
+    }
+
+    /* CTA & Contact */
+    .cta {
+      padding: 80px 24px;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+      text-align: center;
+      color: var(--white);
+    }
+    .cta h2 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+    .cta p {
+      opacity: 0.95;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+    .cta .btn-primary {
+      background: var(--white);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .cta .btn-primary:hover {
+      background: var(--cream);
+      color: var(--primary-dark);
+    }
+
+    /* Produk Vakum */
+    .vakum {
+      background: linear-gradient(180deg, var(--white) 0%, var(--cream) 100%);
+    }
+    .vakum-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    @media (max-width: 768px) {
+      .vakum-inner { grid-template-columns: 1fr; }
+    }
+    .vakum-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vakum-image img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+    .vakum-content h2 { margin-bottom: 16px; }
+    .vakum-content p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: var(--cream);
+      padding: 48px 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--primary-light); }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .footer-links a {
+      color: rgba(255,248,240,0.8);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-note {
+      font-size: 0.9rem;
+      color: rgba(255,248,240,0.6);
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="header-inner">
+      <a href="#" class="logo">Warung <span>Liku</span></a>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#menu">Menu</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#pesan">Pesan</a>
+        <a href="https://wa.me/6281996463119" class="btn btn-primary btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div>
+          <span class="hero-badge">Kuliner Asli Bali sejak 10+ tahun</span>
+          <h1>Rasa <span class="highlight">Ayam Betutu</span> & Nasi Campur yang Konsisten</h1>
+          <p>Warung Liku—OG penyajian nasi ayam betutu di Denpasar. Bumbu tradisional, pedas yang ramah di lidah, harga terjangkau. Nikmati di Gandapura atau Nakula.</p>
+          <div class="hero-cta">
+            <a href="https://wa.me/6281996463119" class="btn btn-primary btn-wa" target="_blank" rel="noopener">Pesan via WhatsApp (Gandapura)</a>
+            <a href="https://wa.me/6285100842009" class="btn btn-primary btn-wa" target="_blank" rel="noopener">Pesan via WhatsApp (Nakula)</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1569058242567-7de4e5a2c243?w=800&q=85" alt="Nasi dan lauk khas Indonesia - suasana Warung Liku">
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="about">
+      <div class="container">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=85" alt="Ayam dengan bumbu khas - hidangan Warung Liku">
+        </div>
+        <div class="about-content">
+          <span class="section-label">Tentang Kami</span>
+          <h2>Institusi Kuliner Ayam Betutu & Nasi Campur Bali</h2>
+          <p>Warung Liku adalah salah satu contoh paling menonjol dari keberhasilan usaha kuliner yang tumbuh organik lewat kekuatan produk. Dikenal sebagai "OG" dalam penyajian nasi ayam betutu di Denpasar dan sekitarnya.</p>
+          <p>Menu andalan—<strong>Ayam Betutu</strong>—disiapkan dengan teknik memasak tradisional dan bumbu lokal (basa gede), dengan profil pedas yang disesuaikan agar dinikmati semua kalangan. Kami juga menyajikan <strong>Nasi Campur Bali</strong> dengan sayur lawar, kacang goreng, dan sambal matah yang segar.</p>
+          <div class="about-features">
+            <div class="about-feature"><span>⏱</span> Pelayanan cepat</div>
+            <div class="about-feature"><span>💰</span> Harga kompetitif</div>
+            <div class="about-feature"><span>🍃</span> Rasa konsisten 10+ tahun</div>
+            <div class="about-feature"><span>📦</span> Ayam Betutu kemasan vakum (frozen)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Menu Andalan</span>
+          <h2>Hidangan yang Bikin Balik Lagi</h2>
+          <p>Setiap porsi diracik dengan bumbu lokal dan resep yang terjaga konsistensinya.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-image">
+              <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=85" alt="Ayam Betutu khas Bali">
+            </div>
+            <div class="menu-card-body">
+              <h3>Ayam Betutu</h3>
+              <p>Ayam dengan bumbu tradisional basa gede, dimasak hingga empuk. Pedas yang ramah di lidah.</p>
+              <p class="price">Harga terjangkau per porsi</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-image">
+              <img src="https://images.unsplash.com/photo-1569058242567-7de4e5a2c243?w=500&q=85" alt="Nasi Campur Bali">
+            </div>
+            <div class="menu-card-body">
+              <h3>Nasi Campur Bali</h3>
+              <p>Nasi dengan sayur lawar, kacang goreng, sambal matah, dan lauk pauk khas Bali.</p>
+              <p class="price">Harga terjangkau per porsi</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-image">
+              <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=85" alt="Es Gula Liku">
+            </div>
+            <div class="menu-card-body">
+              <h3>Es Gula Liku</h3>
+              <p>Minuman segar andalan untuk teman santap Ayam Betutu dan Nasi Campur.</p>
+              <p class="price">Harga terjangkau</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="lokasi" class="locations">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Lokasi</span>
+          <h2>Kunjungi Warung Liku</h2>
+          <p>Kami beroperasi di dua titik strategis: Denpasar Timur dan perbatasan Kuta–Denpasar.</p>
+        </div>
+        <div class="locations-grid">
+          <div class="location-card">
+            <h3>📍 Gandapura (Denpasar Timur)</h3>
+            <p class="address">Jl. Gandapura III F No. 10, Kesiman Kertalangu</p>
+            <a href="https://wa.me/6281996463119" class="btn btn-primary btn-wa" target="_blank" rel="noopener">WhatsApp +62 819-9646-3119</a>
+          </div>
+          <div class="location-card">
+            <h3>📍 Nakula (Kuta / Denpasar)</h3>
+            <p class="address">Jl. Nakula No. 19A, Pemecutan Klod</p>
+            <a href="https://wa.me/6285100842009" class="btn btn-primary btn-wa" target="_blank" rel="noopener">WhatsApp +62 851-0084-2009</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vakum" id="vakum">
+      <div class="container">
+        <div class="vakum-inner">
+          <div class="vakum-image">
+            <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&q=85" alt="Ayam Betutu kemasan vakum oleh-oleh">
+          </div>
+          <div class="vakum-content">
+            <span class="section-label">Oleh-Oleh</span>
+            <h2>Ayam Betutu Kemasan Vakum (Frozen)</h2>
+            <p>Bawa cita rasa Bali pulang. Warung Liku menyediakan Ayam Betutu dalam kemasan vakum yang tahan lama—cocok untuk oleh-oleh wisatawan. Pesan dalam jumlah besar atau pesanan khusus via telepon atau WhatsApp.</p>
+            <a href="https://wa.me/6281996463119" class="btn btn-primary btn-wa" target="_blank" rel="noopener">Tanya & Pesan Vakum</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pesan" class="cta">
+      <div class="container">
+        <h2>Lapar? Pesan Sekarang</h2>
+        <p>Pesan langsung via WhatsApp ke cabang terdekat, atau cari "Warung Liku" di GoFood.</p>
+        <a href="https://wa.me/6281996463119" class="btn btn-primary btn-wa" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Warung <span>Liku</span></div>
+      <div class="footer-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#menu">Menu</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#vakum">Ayam Betutu Vakum</a>
+      </div>
+      <p class="footer-note">Ayam Betutu & Nasi Campur Bali — Denpasar & Kuta. Pesan via WhatsApp atau GoFood.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var header = document.getElementById('header');
+      function onScroll() {
+        header.classList.toggle('scrolled', window.scrollY > 20);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>
